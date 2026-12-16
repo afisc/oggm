@@ -181,6 +181,7 @@ def process_gcm_data(gdir, prcp=None, temp=None,
 def process_monthly_isimip_data(gdir, output_filesuffix='',
                                 member='mri-esm2-0_r1i1p1f1',
                                 ssp='ssp126',
+                                dataset_version='2023.2',
                                 year_range=('1979', '2014'),
                                 apply_bias_correction=False,
                                 testing=False,
@@ -203,6 +204,10 @@ def process_monthly_isimip_data(gdir, output_filesuffix='',
         ensemble member gcm that you want to process
     ssp : str
         ssp scenario to process (only 'ssp126', 'ssp370' or 'ssp585' are available)
+    dataset_version: str
+        contains the name of the directory on the OGGM cluster where the isimip3b data is stored.
+        the "2023.2" directory only contains the runs of the 5 main ISIMIP3b models.
+        "2025.11.25" contains additional model runs, also of other GCMs.
     year_range : tuple of str
         the year range for which the anomalies are computed
         (passed to process_gcm_gdata). Default for ISIMIP3b `('1979', '2014')`
@@ -246,8 +251,12 @@ def process_monthly_isimip_data(gdir, output_filesuffix='',
     else:
         gcm_server = 'https://cluster.klima.uni-bremen.de/~oggm/'
 
-    path = f'{gcm_server}/cmip6/isimip3b/flat/2023.2/monthly/'
-    add = '_global_monthly_flat_glaciers.nc'
+    path = f'{gcm_server}/cmip6/isimip3b/flat/{dataset_version}/monthly/'
+
+    if dataset_version == '2025.11.25':
+        add= '_global_monthly_flat_glaciers_v2025.11.25.nc'
+    else:
+        add = '_global_monthly_flat_glaciers.nc'
 
     fpath_spec = path + '{}_w5e5_'.format(member) + '{ssp}_{var}' + add
     fpath_temp = fpath_spec.format(var='tasAdjust', ssp=ssp)
