@@ -34,7 +34,6 @@ log = logging.getLogger(__name__)
 def run_dynamic_ioggm_spinup(gdir, init_model_filesuffix=None, init_model_yr=None,
                        init_model_geom=None,
                        climate_input_filesuffix='',
-                       use_gcm_climate= False,
                        evolution_model=None,
                        mb_model_historical=None, mb_model_spinup=None,
                        spinup_period=20, spinup_start_yr=None,
@@ -219,10 +218,6 @@ def run_dynamic_ioggm_spinup(gdir, init_model_filesuffix=None, init_model_yr=Non
             If True (False)  model diagnostics will be stored monthly (yearly).
             If unspecified, we follow the update of the MB model, which
             defaults to yearly (see __init__).
-        use_gcm_climate: Bool
-            If True, a gcm climate will be loaded and used for the whole spinup.
-            The parameter 'climate_input_filesuffix' will not be used.
-            If False, the 'climate_historical' will be used.
         glen_a: float
         the Arrhenius value that is used for the IGM-model as processes.iceflow.physics.init_arrhenius
         slidingco: float
@@ -266,24 +261,8 @@ def run_dynamic_ioggm_spinup(gdir, init_model_filesuffix=None, init_model_yr=Non
     bed_cook_masked = gd.topo - gd.cook23_thk_masked.fillna(0)
     bed_cook = gd.topo - gd.cook23_thk
 
-    if use_gcm_climate:
-        climate_filename = 'gcm_data'
-        # load gcm climate
-        member = 'mri-esm2-0_r1i1p1f1'
-        ssp = 'ssp370'
 
-        climate_input_filesuffix = f'_ISIMIP3b_{member}_{ssp}'
-        # bias correct them
-        workflow.execute_entity_task(gcm_climate.process_monthly_isimip_data, gdir,
-                                     ssp=ssp,
-                                     # gcm member -> you can choose another one
-                                     member=member,
-                                     # recognize the climate file for later
-                                     output_filesuffix=climate_input_filesuffix
-                                     )
-
-    else:
-        climate_filename = 'climate_historical'
+    climate_filename = 'climate_historical'
     # area of one gridpoint
     gridpoint_area = gdir.grid.dx**2
 
