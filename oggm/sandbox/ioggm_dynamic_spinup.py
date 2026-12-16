@@ -1069,7 +1069,7 @@ def dynamic_melt_f_run_with_dynamic_spinup(
         store_all_spinup_steps=False, store_model_geometry_spinup=False,
         local_variables=None, set_local_variables=False, # do_inversion=True,
         spinup_start_yr_max=None, add_fixed_geometry_spinup=False,
-        use_gcm_climate=False, glen_a=None, slidingco=None, mb_filter_value=-10,
+        glen_a=None, slidingco=None, mb_filter_value=-10,
         melt_f_iteration=None, use_flowline_inversion_reference=True,
         **kwargs):
     """
@@ -1342,7 +1342,6 @@ def dynamic_melt_f_run_with_dynamic_spinup(
             store_all_spinup_steps=store_all_spinup_steps,
             store_model_geometry_spinup=store_model_geometry_spinup,
             add_fixed_geometry_spinup=add_fixed_geometry_spinup,
-            use_gcm_climate=use_gcm_climate,
             glen_a=glen_a,
             slidingco=slidingco,
             mb_filter_value=mb_filter_value,
